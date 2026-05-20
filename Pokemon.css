@@ -1,0 +1,281 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: rgb(177, 177, 227);
+    display: flex;
+    flex-direction: column;   /* FIX #1: flex-direction add ki */
+    align-items: center;      /* FIX #2: main card center hoga */
+}
+
+main {
+    min-height: 95vh;         /* FIX #3: height → min-height, content overflow nahi hoga */
+    width: 95%;
+    background-color: white;
+    margin: 20px auto;
+    border-radius: 30px;
+}
+
+/* ── NAV 1 ── */
+.nav1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.nav1 .menu {
+    display: flex;              /* FIX #4: icon properly center hoga */
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(204, 204, 229);
+    border-radius: 12px;
+    padding: 8px;               /* FIX #5: 15px → 8px, icon overflow nahi hoga */
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;            /* FIX #6: cursor pointer add ki */
+    transition: transform 0.2s;
+}
+
+.nav1 .menu:hover {
+    transform: scale(1.05);
+}
+
+.nav1 .sun {
+    display: flex;              /* FIX #7: icon properly center hoga */
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(204, 204, 229);
+    border-radius: 12px;
+    padding: 8px;               /* FIX #8: padding consistent rakhi */
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;            /* FIX #9: cursor pointer add ki */
+    transition: transform 0.2s, color 0.2s;
+}
+
+.nav1 .sun:hover {
+    transform: scale(1.05);
+    color: blue;
+}
+
+/* ── NAV 2 ── */
+.nav2 {
+    display: flex;
+    align-items: center;        /* FIX #10: 'centre' → 'center' (typo fix) */
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.search-bar {
+    position: relative;
+    width: 300px;
+    transition: transform 0.2s;
+}
+
+.search-bar input {
+    width: 100%;
+    height: 40px;
+    padding: 10px 40px 10px 35px;
+    border-radius: 20px;
+    border: 2px solid rgb(204, 204, 229);
+    font-size: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+.search-bar:hover {
+    transform: scale(1.02);
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #887f7f;
+}
+
+.filter {
+    position: relative;
+    width: 200px;
+}
+
+.filterby {
+    width: 80%;
+    height: 40px;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid rgb(204, 204, 229);
+    font-size: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    cursor: pointer;
+    outline: none;
+}
+
+.filterby:hover {
+    transform: scale(1.02);     /* FIX #11: hover effect add ki (missing thi) */
+}
+
+/* ── POKEMON GRID ── */
+.pokemon-detail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px;
+}
+
+/* ── POKEMON CARD ── */
+.pokemon-card {
+    position: relative;
+    border: 2px solid rgb(204, 204, 229);
+    border-radius: 16px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.pokemon-card:hover {
+    transform: scale(1.02);
+}
+
+.number {
+    color: grey;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 2px;
+}
+
+/* ── TYPE BADGES ── */
+.type-G, .type-P, .type-S, .type-F, .type-D,
+.type-W, .type-E, .type-N {               /* FIX #12: Water, Electric, Normal types add ki */
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 0px solid;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.type-G {   /* Grass */
+    color: rgba(21, 123, 21, 0.792);
+    background-color: rgba(192, 245, 192, 0.881);
+}
+
+.type-S {   /* Steel / Normal */
+    color: rgb(90, 92, 90);
+    background-color: rgba(227, 230, 227, 0.881);
+}
+
+.type-F {   /* Fire */
+    color: rgb(227, 84, 48);
+    background-color: rgba(241, 203, 184, 0.881);
+}
+
+.type-P {   /* Psychic / Poison */
+    color: rgb(34, 21, 91);
+    background-color: rgba(203, 197, 247, 0.881);
+}
+
+.type-D {   /* Dragon */
+    color: rgb(69, 11, 92);
+    background-color: rgb(245, 192, 245);
+}
+
+.type-W {   /* Water — FIX #13: naya type */
+    color: rgb(18, 80, 180);
+    background-color: rgba(186, 218, 255, 0.881);
+}
+
+.type-E {   /* Electric — FIX #14: naya type */
+    color: rgb(160, 110, 0);
+    background-color: rgba(255, 240, 160, 0.881);
+}
+
+.type-N {   /* Normal — FIX #15: naya type */
+    color: rgb(100, 100, 100);
+    background-color: rgba(220, 220, 220, 0.881);
+}
+
+/* ── CARD ICONS ── */
+.favourite {
+    position: absolute;
+    border: 2px solid rgb(224, 232, 241);
+    top: 20px;
+    right: 20px;
+    border-radius: 20px;
+    padding: 5.5px;
+    width: 30px;
+    height: 30px;
+    display: flex;              /* FIX #16: icon center hoga */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.favourite:hover {
+    transform: scale(1.1);
+}
+
+.pokemon-badge {               /* FIX #17: #A → .pokemon-badge (meaningful naam) */
+    position: absolute;
+    border: 0px solid;
+    top: 20px;
+    left: 20px;
+    border-radius: 20px;
+    padding: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── ARROW BUTTONS ── */
+.arrow-1, .arrow-2, .arrow-3, .arrow-4 {
+    position: absolute;
+    border: 2px solid;
+    bottom: 20px;
+    right: 20px;
+    border-radius: 20px;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;              /* FIX #18: arrow icon center hoga */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.arrow-1 { border-color: rgb(199, 242, 199); }
+.arrow-2 { border-color: rgb(226, 221, 221); }
+.arrow-3 { border-color: rgb(247, 198, 198); }
+.arrow-4 { border-color: rgb(176, 176, 237); }
+
+.arrow-1:hover, .arrow-2:hover,
+.arrow-3:hover, .arrow-4:hover {
+    transform: scale(1.05);     /* FIX #19: arrow hover effect add ki */
+}
